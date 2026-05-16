@@ -8,8 +8,7 @@ from rest_framework.views import APIView
 from rest_framework.validators import ValidationError
 from rest_framework.permissions import IsAuthenticated
 from django.contrib.auth import logout
-# Create your views here.
-
+# Create your views here
 
 class SignupView(APIView):
     def post(self, request):
@@ -38,7 +37,6 @@ class LoginView(APIView):
             "access_token":str(token.access_token),
             "refreshtoken":str(token)
             })
-    
 
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
@@ -49,7 +47,6 @@ class LogoutView(APIView):
             "status": status.HTTP_204_NO_CONTENT}
         )
     
-
 class ProfileView(APIView):
     permission_classes = [IsAuthenticated, ]
 
