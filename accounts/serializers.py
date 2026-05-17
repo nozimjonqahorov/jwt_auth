@@ -63,12 +63,12 @@ class ProfileSerializer(serializers.ModelSerializer):
         model = User
         fields = ["first_name", "last_name", "email", "username"]
 
-        def validate_first_name(self, value):
-            if len(value) < 3:
-                raise serializers.ValidationError("Ism kamida 3-ta harfdan iborat bo'lsin")
-            if not value.isalpha():
-                raise serializers.ValidationError("Ism faqat harflardan iborat bo'lsin.")
-            return value.title()
+    def validate_first_name(self, value):
+        if len(value) < 3:
+            raise serializers.ValidationError("Ism kamida 3-ta harfdan iborat bo'lsin")
+        if not value.isalpha():
+            raise serializers.ValidationError("Ism faqat harflardan iborat bo'lsin.")
+        return value.title()
 
     def validate_last_name(self, value):
         if len(value) < 2:
