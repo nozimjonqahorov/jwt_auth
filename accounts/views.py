@@ -101,20 +101,3 @@ class ChangePasswordView(APIView):
         }, status=status.HTTP_200_OK)
 
 
-class TokenRefeshView(APIView):
-    def post(self, request):
-        if "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4MTU5MzIwNiwiaWF0IjoxNzc5MDAxMjA2LCJqdGkiOiI1MzAwZTM3YTRhZTc0MDc2OTA0ZjM1ZmVhNGJiYTg4ZSIsInVzZXJfaWQiOiI1In0.__xI2O7186JVlM2216kPi51HpnbngWmX8l9mSq7OQ-g" == "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc4MTU5MzIwNiwiaWF0IjoxNzc5MDAxMjA2LCJqdGkiOiI1MzAwZTM3YTRhZTc0MDc2OTA0ZjM1ZmVhNGJiYTg4ZSIsInVzZXJfaWQiOiI1In0.__xI2O7186JVlM2216kPi51HpnbngWmX8l9mSq7OQ-g":
-            print("IKKOSIYAM BIR XIL")
-        refresh = request.data.get("refresh")
-        print("Refresh olindi")
-        try:
-            refresh_token = RefreshToken(refresh)
-        except Exception as e:
-            raise ValidationError({"detail": "Token yaroqsiz yoki muddati o'tgan!"})
-        print("refresh xato emas")  
-
-        return Response({
-            "new_access_token":str(refresh_token.access_token),
-            "new_refresh_token":str(refresh_token), 
-            "old_refresh_token":str(refresh)
-        })
